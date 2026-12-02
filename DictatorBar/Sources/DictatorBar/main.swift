@@ -1,3 +1,4 @@
+// Dictator — © 2026 BoduareLabs — Licenza MIT (vedi LICENSE)
 import AppKit
 
 // DictatorBar — variante da menu bar: l'icona vive accanto al Bluetooth,
