@@ -2,7 +2,7 @@
 
 # DICTATOR
 
-![Dictator: floating ball and settings](docs/screenshot-ball.png)
+![Dictator: floating ball and settings](docs/screenshot-ball-en.png)
 
 Stand-alone Mac app that **listens and transcribes with punctuation** what you say,
 directly **into the selected text field**. A **draggable ball** floating over
@@ -37,7 +37,7 @@ First launch: right-click Dictator.app → Open. Then allow **Microphone** and
 
 ## Menu-bar variant: DictatorBar (visual fork)
 
-![Animated DictatorBar: launch, listening, transcription, dragging](docs/demo-bar-v3.gif)
+![Animated DictatorBar: launch, listening, transcription, dragging](docs/demo-bar-en.gif)
 
 It lives **in the menu bar** (drag the icon with Cmd next to Bluetooth):
 click = the ball appears with the **launch** animation, then stays ready.
