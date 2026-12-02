@@ -33,6 +33,20 @@ Primo avvio: click destro su Dictator.app → Apri. Poi consenti **Microfono** e
 **Accessibilità** (vedi `docs/PERMESSI.md`), scarica la lingua dalle Impostazioni
 (click destro sulla pallina) e detta in un campo di testo qualsiasi.
 
+## Variante da menu bar: DictatorBar (fork grafico)
+
+![DictatorBar: icona nel menu e pallina](docs/screenshot-bar.png)
+
+Vive **nella barra dei menu** (trascina l'icona con Cmd accanto al Bluetooth):
+click = appare la pallina popup trascinabile. **Rossa animata = in ascolto**,
+**verde animata = sta trascrivendo**, rossa ferma = pronta. Le GIF sono le tue
+(`assets/Logo/logo-ascolto.gif` + `logo-lavoro.gif`). Dettagli in `docs/BAR.md`.
+
+```bash
+bash DictatorBar/Build/crea-app-bar.sh   # -> DictatorBar.app (convive con Dictator)
+bash DictatorBar/Build/crea-dmg-bar.sh
+```
+
 ## Struttura
 
 ```
