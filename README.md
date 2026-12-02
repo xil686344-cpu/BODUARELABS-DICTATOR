@@ -1,1 +1,57 @@
 # DICTATOR
+
+![Dictator: pallina flottante e impostazioni](docs/screenshot-ball.png)
+
+App Mac **stand-alone** che **ascolta e trascrive con punteggiatura** ciò che dici,
+direttamente **nel campo di testo selezionato**. Una **pallina trascinabile** sopra
+ogni app (stile Siri): click per dettare, click per fermare e scrivere.
+
+Firmata BoduareLabs. Gira su **Catalina (10.15)** in poi, Intel e Apple Silicon.
+**Offline**: whisper.cpp in locale, niente cloud, niente account.
+
+## Lingue
+
+| | v0.1 | v1 finale |
+|---|---|---|
+| Italiano | ✅ scarica e usa | pacco dedicato |
+| Inglese | ✅ scarica e usa | pacco dedicato |
+| Francese, Spagnolo, Tedesco | Prossimamente | ✅ scaricabili dalle Impostazioni |
+
+Dettagli in `docs/LINGUE.md`. Il logo animato (icona tonda stile Siri) va in
+`assets/Logo/logo.gif` — finché manca si vede la pallina disegnata.
+
+## Avvio rapido (sul Mac)
+
+```bash
+bash scripts/setup-whisper.sh        # compila whisper.cpp (serve Xcode o CLT)
+bash scripts/download-model.sh base  # modello multilingue 142 MB (oppure tiny/small)
+bash Build/crea-app.sh               # -> Dictator.app (trascina in Applicazioni)
+bash Build/crea-dmg.sh               # -> Dictator-0.1.0.dmg
+```
+
+Primo avvio: click destro su Dictator.app → Apri. Poi consenti **Microfono** e
+**Accessibilità** (vedi `docs/PERMESSI.md`), scarica la lingua dalle Impostazioni
+(click destro sulla pallina) e detta in un campo di testo qualsiasi.
+
+## Struttura
+
+```
+Package.swift               SwiftPM (nessun progetto Xcode da mantenere)
+Sources/Dictator/
+  main.swift                avvio agent (niente Dock)
+  AppDelegate.swift          stato globale + menu
+  FloatingBall.swift        pallina: drag, click, pulse, logo.gif
+  AudioRecorder.swift       microfono -> WAV -> afconvert 16 kHz
+  WhisperEngine.swift        whisper-cli -> testo con punteggiatura
+  Typer.swift               Cmd+V nel campo selezionato (Accessibilità)
+  Settings.swift            lingue, download, qualità, permessi
+  ModelStore.swift           pacchi lingua + modelli
+Resources/Info.plist        LSUIElement, microfono, 10.15+
+scripts/ Build/             setup, download, .app, .dmg
+docs/                       architettura, lingue, permessi, screenshot
+assets/Logo/                metti qui logo.gif quando è pronto
+```
+
+## Licenza
+
+MIT — vedi `LICENSE`.
