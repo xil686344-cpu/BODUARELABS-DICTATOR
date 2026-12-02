@@ -2,7 +2,7 @@
 
 # DICTATOR
 
-![Dictator : boule flottante et réglages](docs/screenshot-ball.png)
+![Dictator : boule flottante et réglages](docs/screenshot-ball-fr.png)
 
 App Mac **autonome** qui **écoute et transcrit avec ponctuation** ce que vous dites,
 directement **dans le champ de texte sélectionné**. Une **boule déplaçable** au-dessus
@@ -37,7 +37,7 @@ Premier lancement : clic droit sur Dictator.app → Ouvrir. Puis autorisez **Mic
 
 ## Variante barre des menus : DictatorBar (fork visuel)
 
-![DictatorBar animé : démarrage, écoute, transcription, déplacement](docs/demo-bar-v3.gif)
+![DictatorBar animé : démarrage, écoute, transcription, déplacement](docs/demo-bar-fr.gif)
 
 Elle vit **dans la barre des menus** (glissez l'icône avec Cmd à côté du Bluetooth) :
 clic = la boule apparaît avec l'animation de **démarrage**, puis reste prête.
