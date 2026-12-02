@@ -17,7 +17,7 @@ if [ -f ../vendor/whisper.cpp/build/bin/whisper-cli ]; then
 else
   echo "ATTENZIONE: whisper-cli non trovato, lancia prima scripts/setup-whisper.sh dalla root del repo"
 fi
-for g in logo-ascolto.gif logo-lavoro.gif; do
+for g in logo-apertura.gif logo-ascolto.gif logo-lavoro.gif; do
   if [ -f ../assets/Logo/$g ]; then cp ../assets/Logo/$g "$APP/Resources/"; echo "$g impacchettato."
   else echo "ATTENZIONE: manca ../assets/Logo/$g"; fi
 done
