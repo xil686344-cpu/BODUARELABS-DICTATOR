@@ -6,16 +6,17 @@ Variante parallela di Dictator: l'app vive **nella barra dei menu**
 ## Flusso
 
 1. Avvii DictatorBar → icona rossa nel menu bar (+ pallina se "Mostra all'avvio").
-2. Click sull'icona (o menu) → **appare la pallina** in sovraimpressione, trascinabile.
+2. Click sull'icona (o menu) → **appare la pallina** con l'animazione di **avvio**, poi resta pronta. Trascinabile.
 3. Click nel campo di testo dove scrivere, poi click sulla pallina.
 4. Pallina **rossa animata = in ascolto** → riclick per fermare.
-5. Pallina **verde animata = sta trascrivendo** (whisper) → testo nel campo.
+5. Pallina **verde animata = sta trascrivendo** (whisper) → testo nel campo, anche l'icona nel menu diventa verde.
 6. Pallina rossa ferma = pronta. Click destro = Impostazioni / Esci.
 
-## Stati e GIF (tue, in `assets/Logo/`)
+## Stati e GIF (tue, in `assets/Logo/`) — UNA sola icona che cambia
 
 | Stato | File | Vista |
 |---|---|---|
+| avvio (2.5 s all'apertura) | `logo-apertura.gif`, animata | alone scuro che si accende |
 | pronta | `logo-ascolto.gif`, ferma (`animates=false`) | rossa statica |
 | in ascolto | `logo-ascolto.gif`, animata | rossa che ribolle |
 | sta trascrivendo | `logo-lavoro.gif`, animata | verde che ribolle |
