@@ -35,7 +35,7 @@ Primo avvio: click destro su Dictator.app → Apri. Poi consenti **Microfono** e
 
 ## Variante da menu bar: DictatorBar (fork grafico)
 
-![DictatorBar: icona nel menu e pallina](docs/screenshot-bar.png)
+![DictatorBar animata: avvio, ascolto, trascrizione](docs/demo-bar.gif)
 
 Vive **nella barra dei menu** (trascina l'icona con Cmd accanto al Bluetooth):
 click = appare la pallina con l'animazione di **avvio**, poi resta pronta.
