@@ -1,3 +1,4 @@
+// Dictator — © 2026 BoduareLabs — Licenza MIT (vedi LICENSE)
 import Foundation
 
 /// Lancia whisper-cli sul WAV e restituisce il testo con punteggiatura.
