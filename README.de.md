@@ -2,7 +2,7 @@
 
 # DICTATOR
 
-![Dictator: schwebende Kugel und Einstellungen](docs/screenshot-ball.png)
+![Dictator: schwebende Kugel und Einstellungen](docs/screenshot-ball-de.png)
 
 Eigenständige Mac-App, die Gesprochenes **mit Zeichensetzung anhört und transkribiert**,
 direkt **in das ausgewählte Textfeld**. Eine **ziehbare Kugel** über
@@ -37,7 +37,7 @@ Erster Start: Rechtsklick auf Dictator.app → Öffnen. Dann **Mikrofon** und
 
 ## Menüleisten-Variante: DictatorBar (grafischer Fork)
 
-![DictatorBar animiert: Start, Zuhören, Transkription, Ziehen](docs/demo-bar-v3.gif)
+![DictatorBar animiert: Start, Zuhören, Transkription, Ziehen](docs/demo-bar-de.gif)
 
 Lebt **in der Menüleiste** (Icon mit Cmd neben Bluetooth ziehen):
 Klick = die Kugel erscheint mit der **Start**-Animation und bleibt dann bereit.
