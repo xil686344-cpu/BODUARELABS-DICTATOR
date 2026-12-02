@@ -17,19 +17,23 @@ final class BarDelegate: NSObject, NSApplicationDelegate {
     var item: NSStatusItem!
     var popup: BallPopup!
     var settings: SettingsWindow!
+    var iconRed: NSImage?
+    var iconGreen: NSImage?
 
     func applicationDidFinishLaunching(_ note: Notification) {
         popup = BallPopup()
         settings = SettingsWindow()
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        if let u = Bundle.main.url(forResource: "logo-ascolto", withExtension: "gif") {
+            iconRed = NSImage(contentsOf: u)
+        }
+        if let u = Bundle.main.url(forResource: "logo-lavoro", withExtension: "gif") {
+            iconGreen = NSImage(contentsOf: u)
+        }
         if let b = item.button {
-            if let url = Bundle.main.url(forResource: "logo-ascolto", withExtension: "gif"),
-               let img = NSImage(contentsOf: url) {
-                img.size = NSSize(width: 19, height: 19)
-                b.image = img
-            } else {
-                b.title = "●"
-            }
+            iconRed?.size = NSSize(width: 19, height: 19)
+            b.image = iconRed
+            if b.image == nil { b.title = "●" }
             b.target = self
             b.action = #selector(toggleBall)
         }
@@ -43,12 +47,20 @@ final class BarDelegate: NSObject, NSApplicationDelegate {
         item.menu = nil // click sinistro = toggle, click destro = menu via mouseDown
         item.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
         _ = m
-        if DictatorState.shared.showBallAtLaunch { popup.orderFrontRegardless() }
+        if DictatorState.shared.showBallAtLaunch { popup.show() }
+    }
+
+    /// L'icona nel menu rispecchia la pallina: verde mentre trascrive, rossa nel resto.
+    func setMenuIcon(_ s: BallPopup.St) {
+        guard let b = item.button else { return }
+        let img = (s == .working) ? iconGreen : iconRed
+        img?.size = NSSize(width: 19, height: 19)
+        b.image = img
     }
 
     @objc func toggleBall() {
         guard let ev = NSApp.currentEvent, ev.type == .rightMouseUp else {
-            if popup.isVisible { popup.orderOut(nil) } else { popup.orderFrontRegardless() }
+            if popup.isVisible { popup.orderOut(nil) } else { popup.show() }
             return
         }
         let m = NSMenu()
