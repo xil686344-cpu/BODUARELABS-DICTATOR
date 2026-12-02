@@ -2,7 +2,7 @@
 
 # DICTATOR
 
-![Dictator: pallina flottante e impostazioni](docs/screenshot-ball.png)
+![Dictator: pallina flottante e impostazioni](docs/screenshot-ball-it.png)
 
 App Mac **stand-alone** che **ascolta e trascrive con punteggiatura** ciò che dici,
 direttamente **nel campo di testo selezionato**. Una **pallina trascinabile** sopra
@@ -37,7 +37,7 @@ Primo avvio: click destro su Dictator.app → Apri. Poi consenti **Microfono** e
 
 ## Variante da menu bar: DictatorBar (fork grafico)
 
-![DictatorBar animata: avvio, ascolto, trascrizione, trascinamento](docs/demo-bar-v3.gif)
+![DictatorBar animata: avvio, ascolto, trascrizione, trascinamento](docs/demo-bar-it.gif)
 
 Vive **nella barra dei menu** (trascina l'icona con Cmd accanto al Bluetooth):
 click = appare la pallina con l'animazione di **avvio**, poi resta pronta.
