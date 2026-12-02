@@ -1,3 +1,4 @@
+// Dictator — © 2026 BoduareLabs — Licenza MIT (vedi LICENSE)
 import Foundation
 
 /// Stato condiviso della variante Bar.
