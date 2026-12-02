@@ -1,3 +1,4 @@
+// Dictator — © 2026 BoduareLabs — Licenza MIT (vedi LICENSE)
 import AppKit
 
 // Dictator — pallina flottante che trascrive la voce nel campo selezionato.
