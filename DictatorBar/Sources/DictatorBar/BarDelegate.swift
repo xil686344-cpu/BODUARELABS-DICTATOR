@@ -1,3 +1,4 @@
+// Dictator — © 2026 BoduareLabs — Licenza MIT (vedi LICENSE)
 import AppKit
 
 /// Avviso semplice in stile Dictator.
