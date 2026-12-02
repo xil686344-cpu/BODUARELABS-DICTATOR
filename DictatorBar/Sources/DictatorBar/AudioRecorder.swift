@@ -1,3 +1,4 @@
+// Dictator — © 2026 BoduareLabs — Licenza MIT (vedi LICENSE)
 import AVFoundation
 
 /// Registra dal microfono in WAV nativo, poi converte a 16 kHz mono
