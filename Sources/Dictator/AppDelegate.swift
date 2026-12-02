@@ -1,3 +1,4 @@
+// Dictator — © 2026 BoduareLabs — Licenza MIT (vedi LICENSE)
 import AppKit
 
 /// Stato globale condiviso tra pallina, registratore e impostazioni.
