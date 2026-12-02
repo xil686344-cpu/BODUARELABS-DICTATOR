@@ -35,7 +35,7 @@ Primo avvio: click destro su Dictator.app → Apri. Poi consenti **Microfono** e
 
 ## Variante da menu bar: DictatorBar (fork grafico)
 
-![DictatorBar animata: avvio, ascolto, trascrizione](docs/demo-bar.gif)
+![DictatorBar animata: avvio, ascolto, trascrizione, trascinamento](docs/demo-bar-v2.gif)
 
 Vive **nella barra dei menu** (trascina l'icona con Cmd accanto al Bluetooth):
 click = appare la pallina con l'animazione di **avvio**, poi resta pronta.
@@ -70,4 +70,8 @@ assets/Logo/                metti qui logo.gif quando è pronto
 
 ## Licenza
 
-MIT — vedi `LICENSE`.
+**MIT © 2026 BoduareLabs** — testo completo in [`LICENSE`](LICENSE).
+
+Puoi usare, copiare, modificare, unire, pubblicare, distribuire e vendere
+copie del software, a condizione di mantenere questo copyright e il testo
+della licenza. Il software è fornito "così com'è", senza garanzie.
