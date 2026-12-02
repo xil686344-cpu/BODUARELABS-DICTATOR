@@ -1,0 +1,7 @@
+.build/
+*.o
+DerivedData/
+Dictator.app/
+*.dmg
+models/
+*.wav
