@@ -1,3 +1,4 @@
+// Dictator — © 2026 BoduareLabs — Licenza MIT (vedi LICENSE)
 import AppKit
 
 /// UNA sola pallina che cambia animazione in base a cosa fa:
