@@ -38,9 +38,11 @@ Primo avvio: click destro su Dictator.app → Apri. Poi consenti **Microfono** e
 ![DictatorBar: icona nel menu e pallina](docs/screenshot-bar.png)
 
 Vive **nella barra dei menu** (trascina l'icona con Cmd accanto al Bluetooth):
-click = appare la pallina popup trascinabile. **Rossa animata = in ascolto**,
-**verde animata = sta trascrivendo**, rossa ferma = pronta. Le GIF sono le tue
-(`assets/Logo/logo-ascolto.gif` + `logo-lavoro.gif`). Dettagli in `docs/BAR.md`.
+click = appare la pallina con l'animazione di **avvio**, poi resta pronta.
+**Rossa animata = in ascolto**, **verde animata = sta trascrivendo**,
+rossa ferma = pronta — **una sola icona che cambia in base a cosa fa**
+(anche quella nel menu diventa verde mentre trascrive). Le GIF sono le tue
+(`assets/Logo/logo-apertura.gif` + `logo-ascolto.gif` + `logo-lavoro.gif`). Dettagli in `docs/BAR.md`.
 
 ```bash
 bash DictatorBar/Build/crea-app-bar.sh   # -> DictatorBar.app (convive con Dictator)
