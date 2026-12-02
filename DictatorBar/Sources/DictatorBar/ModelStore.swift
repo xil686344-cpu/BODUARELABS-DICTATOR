@@ -1,3 +1,4 @@
+// Dictator — © 2026 BoduareLabs — Licenza MIT (vedi LICENSE)
 import Foundation
 
 /// Pacchi lingua: v0.1 usa un modello multilingue condiviso (whisper tiny/base/small);
