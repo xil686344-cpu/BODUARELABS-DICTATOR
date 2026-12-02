@@ -1,14 +1,16 @@
 import AppKit
 
-/// Pallina popup trascinabile con le GIF dell'utente:
-/// rossa ferma = pronta, rossa animata = in ascolto, verde animata = sta trascrivendo.
+/// UNA sola pallina che cambia animazione in base a cosa fa:
+/// avvio -> rossa ferma (pronta) -> rossa animata (in ascolto) -> verde animata (sta trascrivendo).
 final class BallPopup: NSPanel {
-    enum St { case idle, recording, working }
+    enum St { case opening, idle, recording, working }
 
     private let root = BallRoot(frame: NSRect(x: 0, y: 0, width: 132, height: 132))
     private let gif = NSImageView(frame: NSRect(x: 6, y: 6, width: 120, height: 120))
+    private var apertura: NSImage?
     private var red: NSImage?
     private var green: NSImage?
+    private var openTimer: Timer?
     private(set) var st: St = .idle
 
     init() {
@@ -20,6 +22,9 @@ final class BallPopup: NSPanel {
         hasShadow = false
         level = .floating
         collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary]
+        if let u = Bundle.main.url(forResource: "logo-apertura", withExtension: "gif") {
+            apertura = NSImage(contentsOf: u)
+        }
         if let u = Bundle.main.url(forResource: "logo-ascolto", withExtension: "gif") {
             red = NSImage(contentsOf: u)
         }
@@ -28,11 +33,11 @@ final class BallPopup: NSPanel {
         }
         gif.imageScaling = .scaleProportionallyUpOrDown
         gif.animates = false
+        gif.image = red
         root.addSubview(gif)
         root.host = self
         contentView = root
         centerNearTopRight()
-        setState(.idle)
     }
 
     private func centerNearTopRight() {
@@ -42,13 +47,27 @@ final class BallPopup: NSPanel {
 
     override var canBecomeKey: Bool { true }
 
+    /// Appare con l'animazione di avvio, poi resta pronta.
+    func show() {
+        orderFrontRegardless()
+        setState(.opening)
+        openTimer?.invalidate()
+        openTimer = Timer.scheduledTimer(withTimeInterval: 2.5, repeats: false) { [weak self] _ in
+            guard let s = self, s.st == .opening else { return }
+            s.setState(.idle)
+        }
+    }
+
     func setState(_ s: St) {
+        if s != .opening { openTimer?.invalidate() }
         st = s
         switch s {
-        case .idle:      gif.image = red;   gif.animates = false
-        case .recording: gif.image = red;   gif.animates = true
-        case .working:   gif.image = green; gif.animates = true
+        case .opening:   gif.image = apertura; gif.animates = true
+        case .idle:      gif.image = red;       gif.animates = false
+        case .recording: gif.image = red;       gif.animates = true
+        case .working:   gif.image = green;     gif.animates = true
         }
+        (NSApp.delegate as? BarDelegate)?.setMenuIcon(s)
     }
 
     func toggle() {
