@@ -1,7 +1,7 @@
 # DictatorBar — fork grafico da menu bar
 
-Variante parallela di Dictator: l'app vive **nella barra dei menu**
-(trascina l'icona con Cmd accanto al Bluetooth), la pallina è un **popup**.
+Variante parallela di Dictator: l'app vive **nella barra dei menu, con l'icona
+subito a sinistra del Bluetooth** (la trascini con Cmd dove vuoi), la pallina è un **popup**.
 
 ## Flusso
 
