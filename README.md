@@ -1,77 +1,79 @@
+🇬🇧 **English** · 🇮🇹 [Italiano](README.it.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇩🇪 [Deutsch](README.de.md)
+
 # DICTATOR
 
-![Dictator: pallina flottante e impostazioni](docs/screenshot-ball.png)
+![Dictator: floating ball and settings](docs/screenshot-ball.png)
 
-App Mac **stand-alone** che **ascolta e trascrive con punteggiatura** ciò che dici,
-direttamente **nel campo di testo selezionato**. Una **pallina trascinabile** sopra
-ogni app (stile Siri): click per dettare, click per fermare e scrivere.
+Stand-alone Mac app that **listens and transcribes with punctuation** what you say,
+directly **into the selected text field**. A **draggable ball** floating over
+every app (Siri-style): click to dictate, click again to stop and type.
 
-Firmata BoduareLabs. Gira su **Catalina (10.15)** in poi, Intel e Apple Silicon.
-**Offline**: whisper.cpp in locale, niente cloud, niente account.
+Signed by BoduareLabs. Runs on **Catalina (10.15)** and later, Intel and Apple Silicon.
+**Offline**: local whisper.cpp, no cloud, no account.
 
-## Lingue
+## Languages
 
-| | v0.1 | v1 finale |
+| | v0.1 | final v1 |
 |---|---|---|
-| Italiano | ✅ scarica e usa | pacco dedicato |
-| Inglese | ✅ scarica e usa | pacco dedicato |
-| Francese, Spagnolo, Tedesco | Prossimamente | ✅ scaricabili dalle Impostazioni |
+| Italian | ✅ downloads and works | dedicated pack |
+| English | ✅ downloads and works | dedicated pack |
+| French, Spanish, German | Coming soon | ✅ downloadable from Settings |
 
-Dettagli in `docs/LINGUE.md`. Il logo animato (icona tonda stile Siri) va in
-`assets/Logo/logo.gif` — finché manca si vede la pallina disegnata.
+Details in `docs/LINGUE.md` (currently in Italian). The animated logo (round Siri-style icon) goes in
+`assets/Logo/logo.gif` — until then you see the drawn ball.
 
-## Avvio rapido (sul Mac)
+## Quick start (on your Mac)
 
 ```bash
-bash scripts/setup-whisper.sh        # compila whisper.cpp (serve Xcode o CLT)
-bash scripts/download-model.sh base  # modello multilingue 142 MB (oppure tiny/small)
-bash Build/crea-app.sh               # -> Dictator.app (trascina in Applicazioni)
+bash scripts/setup-whisper.sh        # builds whisper.cpp (needs Xcode or CLT)
+bash scripts/download-model.sh base  # multilingual model 142 MB (or tiny/small)
+bash Build/crea-app.sh               # -> Dictator.app (drag into Applications)
 bash Build/crea-dmg.sh               # -> Dictator-0.1.0.dmg
 ```
 
-Primo avvio: click destro su Dictator.app → Apri. Poi consenti **Microfono** e
-**Accessibilità** (vedi `docs/PERMESSI.md`), scarica la lingua dalle Impostazioni
-(click destro sulla pallina) e detta in un campo di testo qualsiasi.
+First launch: right-click Dictator.app → Open. Then allow **Microphone** and
+**Accessibility** (see `docs/PERMESSI.md`, currently in Italian), download the language from Settings
+(right-click the ball) and dictate into any text field.
 
-## Variante da menu bar: DictatorBar (fork grafico)
+## Menu-bar variant: DictatorBar (visual fork)
 
-![DictatorBar animata: avvio, ascolto, trascrizione, trascinamento](docs/demo-bar-v3.gif)
+![Animated DictatorBar: launch, listening, transcription, dragging](docs/demo-bar-v3.gif)
 
-Vive **nella barra dei menu** (trascina l'icona con Cmd accanto al Bluetooth):
-click = appare la pallina con l'animazione di **avvio**, poi resta pronta.
-**Rossa animata = in ascolto**, **verde animata = sta trascrivendo**,
-rossa ferma = pronta — **una sola icona che cambia in base a cosa fa**
-(anche quella nel menu diventa verde mentre trascrive). Le GIF sono le tue
-(`assets/Logo/logo-apertura.gif` + `logo-ascolto.gif` + `logo-lavoro.gif`). Dettagli in `docs/BAR.md`.
+It lives **in the menu bar** (drag the icon with Cmd next to Bluetooth):
+click = the ball appears with the **launch** animation, then stays ready.
+**Animated red = listening**, **animated green = transcribing**,
+still red = ready — **a single icon that changes with what it is doing**
+(the menu one turns green while transcribing too). The GIFs are yours
+(`assets/Logo/logo-apertura.gif` + `logo-ascolto.gif` + `logo-lavoro.gif`). Details in `docs/BAR.md`.
 
 ```bash
-bash DictatorBar/Build/crea-app-bar.sh   # -> DictatorBar.app (convive con Dictator)
+bash DictatorBar/Build/crea-app-bar.sh   # -> DictatorBar.app (runs alongside Dictator)
 bash DictatorBar/Build/crea-dmg-bar.sh
 ```
 
-## Struttura
+## Structure
 
 ```
-Package.swift               SwiftPM (nessun progetto Xcode da mantenere)
+Package.swift               SwiftPM (no Xcode project to maintain)
 Sources/Dictator/
-  main.swift                avvio agent (niente Dock)
-  AppDelegate.swift          stato globale + menu
-  FloatingBall.swift        pallina: drag, click, pulse, logo.gif
-  AudioRecorder.swift       microfono -> WAV -> afconvert 16 kHz
-  WhisperEngine.swift        whisper-cli -> testo con punteggiatura
-  Typer.swift               Cmd+V nel campo selezionato (Accessibilità)
-  Settings.swift            lingue, download, qualità, permessi
-  ModelStore.swift           pacchi lingua + modelli
-Resources/Info.plist        LSUIElement, microfono, 10.15+
+  main.swift                agent launch (no Dock)
+  AppDelegate.swift          global state + menu
+  FloatingBall.swift        ball: drag, click, pulse, logo.gif
+  AudioRecorder.swift       microphone -> WAV -> afconvert 16 kHz
+  WhisperEngine.swift        whisper-cli -> punctuated text
+  Typer.swift               Cmd+V into the selected field (Accessibility)
+  Settings.swift            languages, download, quality, permissions
+  ModelStore.swift           language packs + models
+Resources/Info.plist        LSUIElement, microphone, 10.15+
 scripts/ Build/             setup, download, .app, .dmg
-docs/                       architettura, lingue, permessi, screenshot
-assets/Logo/                metti qui logo.gif quando è pronto
+docs/                       architecture, languages, permissions, screenshots
+assets/Logo/                put logo.gif here when ready
 ```
 
-## Licenza
+## License
 
-**MIT © 2026 BoduareLabs** — testo completo in [`LICENSE`](LICENSE).
+**MIT © 2026 BoduareLabs** — full text in [`LICENSE`](LICENSE).
 
-Puoi usare, copiare, modificare, unire, pubblicare, distribuire e vendere
-copie del software, a condizione di mantenere questo copyright e il testo
-della licenza. Il software è fornito "così com'è", senza garanzie.
+You may use, copy, modify, merge, publish, distribute and sell
+copies of the software, provided you keep this copyright notice and the license
+text. The software is provided "as is", without warranty.
