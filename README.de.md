@@ -76,3 +76,14 @@ assets/Logo/                logo.gif hier ablegen, sobald bereit
 
 Du darfst Kopien der Software nutzen, kopieren, ändern, zusammenführen, veröffentlichen, verteilen und verkaufen,
 sofern du diesen Copyright-Hinweis und den Lizenztext beibehältst. Die Software wird „wie sie ist“ bereitgestellt, ohne Gewähr.
+
+
+
+
+
+
+
+
+
+
+<p align="center">BoduareLabs ©</p>
