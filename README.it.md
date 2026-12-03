@@ -8,7 +8,7 @@ App Mac **stand-alone** che **ascolta e trascrive con punteggiatura** ciò che d
 direttamente **nel campo di testo selezionato**. Una **pallina trascinabile** sopra
 ogni app (stile Siri): click per dettare, click per fermare e scrivere.
 
-BoduareLabs ©. Gira su **Catalina (10.15)** in poi, Intel e Apple Silicon.
+BoduareLabs ©. Gira su **Catalina (10.15)** in poi — **Monterey (12)** su Mac Pro 2013 (Trashcan) incluso, Intel e Apple Silicon.
 **Offline**: whisper.cpp in locale, niente cloud, niente account.
 
 ## Lingue
@@ -69,6 +69,15 @@ scripts/ Build/             setup, download, .app, .dmg
 docs/                       architettura, lingue, permessi, screenshot
 assets/Logo/                metti qui logo.gif quando è pronto
 ```
+
+## Monterey su Mac Pro 2013 (Trashcan): TIPS e WORKAROUND
+
+Pensato per questo Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — Xeon 6-core, 64 GB di RAM, doppia AMD FirePro D500 — con macOS Monterey (12.x)**, l'ultimo macOS ufficiale per questa macchina. Catalina resta supportata: sotto trovi note aggiuntive per Monterey.
+
+- **Xcode su Monterey**: l'ultimo installabile è il **14.2** (dal 14.3 serve Ventura). Compila Intel nativo: gli script in `Build/` e `scripts/` funzionano così come sono.
+- **Primo avvio**: tasto destro sull'app → Apri; poi consenti **Microfono** e **Accessibilità** in Impostazioni di Sistema → Privacy e Sicurezza.
+- **CPU, non GPU**: whisper e i motori locali girano sul 6-core — i modelli `tiny/base` sono quasi in tempo reale, quelli grandi più lenti ma gestibili con 64 GB.
+- **WORKAROUND whisper**: compila con `bash scripts/setup-whisper.sh` (basta CLT: `xcode-select --install`); se il download è lento prendi il modello `base` (142 MB) invece di `small`.
 
 ## Licenza
 
