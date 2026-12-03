@@ -8,7 +8,7 @@ App Mac **autonome** qui **écoute et transcrit avec ponctuation** ce que vous d
 directement **dans le champ de texte sélectionné**. Une **boule déplaçable** au-dessus
 de chaque app (style Siri) : clic pour dicter, clic pour arrêter et écrire.
 
-Signée BoduareLabs. Fonctionne sur **Catalina (10.15)** et versions suivantes, Intel et Apple Silicon.
+BoduareLabs ©. Fonctionne sur **Catalina (10.15)** et versions suivantes, Intel et Apple Silicon.
 **Hors ligne** : whisper.cpp en local, pas de cloud, pas de compte.
 
 ## Langues
