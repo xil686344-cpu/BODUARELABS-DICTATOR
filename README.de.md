@@ -8,7 +8,7 @@ Eigenständige Mac-App, die Gesprochenes **mit Zeichensetzung anhört und transk
 direkt **in das ausgewählte Textfeld**. Eine **ziehbare Kugel** über
 jeder App (Siri-Stil): Klicken zum Diktieren, Klicken zum Stoppen und Schreiben.
 
-Signiert von BoduareLabs. Läuft ab **Catalina (10.15)**, Intel und Apple Silicon.
+BoduareLabs ©. Läuft ab **Catalina (10.15)**, Intel und Apple Silicon.
 **Offline**: lokales whisper.cpp, keine Cloud, kein Konto.
 
 ## Sprachen
