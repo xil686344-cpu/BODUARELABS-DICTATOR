@@ -8,7 +8,7 @@ Stand-alone Mac app that **listens and transcribes with punctuation** what you s
 directly **into the selected text field**. A **draggable ball** floating over
 every app (Siri-style): click to dictate, click again to stop and type.
 
-Signed by BoduareLabs. Runs on **Catalina (10.15)** and later, Intel and Apple Silicon.
+BoduareLabs ©. Runs on **Catalina (10.15)** and later, Intel and Apple Silicon.
 **Offline**: local whisper.cpp, no cloud, no account.
 
 ## Languages
