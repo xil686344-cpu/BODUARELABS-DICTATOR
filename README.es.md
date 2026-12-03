@@ -8,7 +8,7 @@ App Mac **independiente** que **escucha y transcribe con puntuación** lo que di
 directamente **en el campo de texto seleccionado**. Una **bola arrastrable** sobre
 cada app (estilo Siri): clic para dictar, clic para detener y escribir.
 
-Firmada por BoduareLabs. Funciona en **Catalina (10.15)** y posteriores, Intel y Apple Silicon.
+BoduareLabs ©. Funciona en **Catalina (10.15)** y posteriores, Intel y Apple Silicon.
 **Sin conexión**: whisper.cpp en local, sin nube, sin cuenta.
 
 ## Idiomas
