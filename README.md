@@ -8,7 +8,7 @@ Stand-alone Mac app that **listens and transcribes with punctuation** what you s
 directly **into the selected text field**. A **draggable ball** floating over
 every app (Siri-style): click to dictate, click again to stop and type.
 
-BoduareLabs ©. Runs on **Catalina (10.15)** and later, Intel and Apple Silicon.
+BoduareLabs ©. Runs on **Catalina (10.15)** and later — including **Monterey (12)** on Mac Pro 2013 (Trashcan), Intel and Apple Silicon.
 **Offline**: local whisper.cpp, no cloud, no account.
 
 ## Languages
@@ -69,6 +69,15 @@ scripts/ Build/             setup, download, .app, .dmg
 docs/                       architecture, languages, permissions, screenshots
 assets/Logo/                put logo.gif here when ready
 ```
+
+## Monterey on Mac Pro 2013 (Trashcan): TIPS and WORKAROUNDS
+
+Written for this Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — 6-core Xeon, 64 GB RAM, dual AMD FirePro D500 — running macOS Monterey (12.x)**, the last official macOS for this machine. Catalina is still supported: below are extra notes for Monterey.
+
+- **Xcode on Monterey**: the newest installable Xcode is **14.2** (14.3 needs Ventura). Builds Intel-native: scripts in `Build/` and `scripts/` work as-is.
+- **First launch**: right-click the app → Open; then allow **Microphone** and **Accessibility** in System Settings → Privacy & Security.
+- **CPU, not GPU**: whisper and local engines run on the 6-core CPU — `tiny/base` models are near real-time, bigger ones slower but fine with 64 GB.
+- **WORKAROUND whisper**: build with `bash scripts/setup-whisper.sh` (CLT only: `xcode-select --install`); if downloads are slow grab the `base` model (142 MB) instead of `small`.
 
 ## License
 
